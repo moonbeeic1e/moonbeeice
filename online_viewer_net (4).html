@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MemoryMap — Карта</title>
+<style>
+:root{--bg:#dafcff;--card:#5b3f2f;--btn:#5b3f2f;--text:#21343a}
+*{box-sizing:border-box}html,body{height:100%;margin:0;font-family:Inter, Arial, sans-serif;background:var(--bg);color:var(--text)}
+.container{max-width:420px;margin:0 auto;padding:18px 14px}
+.header{font-size:18px;margin-bottom:10px}
+.big-map{width:100%;height:55vh;background:var(--card);border-radius:28px;padding:12px;display:flex;align-items:flex-end;justify-content:center;color:white;font-size:22px;}
+.btn{display:block;width:100%;padding:12px;border-radius:28px;background:var(--btn);color:white;text-align:center;border:none;font-size:16px;margin-top:12px;cursor:pointer}
+.btn.small{display:inline-block;padding:8px 12px;border-radius:14px}
+.point-link{margin-right:6px;background:#6a4b3b;color:white;border:none;padding:8px 12px;border-radius:12px}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">Прогулка по Пушкинской</div>
+    <div class="big-map" role="img" aria-label="Карта маршрута">
+      <div style="width:92%;text-align:left;padding:10px;color:#fff">Карта<br><span style="font-size:12px">Ориентир</span></div>
+    </div>
+
+    <button id="btnScan" class="btn">Сканировать QR-код</button>
+
+    <div style="margin-top:10px;background:#fff;padding:12px;border-radius:12px">
+      <div style="margin-bottom:8px"><strong>Точки маршрута</strong></div>
+      <div>
+        <button class="point-link" data-point="1">Точка 1</button>
+        <button class="point-link" data-point="2">Точка 2</button>
+        <button class="point-link" data-point="3">Точка 3</button>
+      </div>
+    </div>
+
+    <div style="margin-top:12px">
+      <button class="btn small" id="btnLogout" style="background:#a63e2a">Выйти</button>
+    </div>
+  </div>
+
+<script>
+(function(){
+  const qs=s=>document.querySelector(s);
+  function getCurrent(){return localStorage.getItem('mm_currentUser')}
+  function getUsers(){return JSON.parse(localStorage.getItem('mm_users')||'{}')}
+  document.addEventListener('DOMContentLoaded', ()=>{
+    if(!getCurrent()) location.href='login.html';
+    qs('#btnScan')?.addEventListener('click', ()=>{
+      const p = prompt('Имитация скана: введите номер точки (1..3)','3');
+      if(p) location.href = `object.html?point=${encodeURIComponent(p)}`;
+    });
+    document.querySelectorAll('.point-link').forEach(btn=>{
+      btn.addEventListener('click', ()=> location.href = `object.html?point=${btn.dataset.point}`);
+    });
+    qs('#btnLogout')?.addEventListener('click', ()=> { localStorage.removeItem('mm_currentUser'); location.href='login.html' });
+  });
+})();
+</script>
+</body>
+</html>

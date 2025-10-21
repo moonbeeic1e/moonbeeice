@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MemoryMap — Вход</title>
+<style>
+:root{--bg:#dafcff;--card:#5b3f2f;--btn:#5b3f2f;--btn-hover:#4c3326;--text:#21343a;--accent:#0c8fb5;--radius:18px;--gap:14px}
+*{box-sizing:border-box}html,body{height:100%;margin:0;font-family:Inter, Arial, sans-serif;background:var(--bg);color:var(--text)}
+.container{max-width:420px;margin:0 auto;padding:18px 14px}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.header{font-size:18px;margin-bottom:10px;color:#183033}
+.btn{display:block;width:100%;padding:12px;border-radius:28px;background:var(--btn);color:white;text-align:center;border:none;font-size:16px;margin-top:12px;cursor:pointer}
+.input{width:100%;padding:12px;border-radius:10px;border:1px solid #e6e6e6;margin-top:8px;background:white}
+.menu-link{display:block;padding:12px;border-radius:12px;background:#fff;text-decoration:none;color:var(--text);margin:8px 0;box-shadow:0 4px 12px rgba(0,0,0,.04);text-align:center}
+.footer-small{font-size:12px;color:#446;margin-top:8px;text-align:center}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">MemoryMap — Войти</div>
+    <div class="card">
+      <form id="loginForm">
+        <label>Email</label>
+        <input id="loginEmail" class="input" type="email" required>
+        <label>Пароль</label>
+        <input id="loginPass" class="input" type="password" required>
+        <button class="btn" type="submit">Войти</button>
+      </form>
+      <div class="row" style="margin-top:10px;justify-content:space-between">
+        <a class="menu-link" href="register.html">Зарегистрироваться</a>
+        <a class="menu-link" href="forgot.html">Забыли пароль</a>
+      </div>
+    </div>
+    <div class="footer-small center">Люблю, успехов — ты зажжёшь 🔥</div>
+  </div>
+
+<script>
+/* Встроенный JS: повторяется во всех страницах — автономность */
+(function(){
+  const qs = s=>document.querySelector(s);
+  const path = location.pathname.split('/').pop();
+
+  // Utilities for local demo auth
+  function getUsers(){return JSON.parse(localStorage.getItem('mm_users')||'{}')}
+  function saveUsers(u){localStorage.setItem('mm_users', JSON.stringify(u))}
+  function createUser(email,password,name=''){
+    const users=getUsers(); if(users[email]) return false;
+    users[email]={email,password,name,points:0,memories:[]}; saveUsers(users); return true;
+  }
+  function getUser(email){return getUsers()[email]||null}
+  function loginUser(email,pass){
+    const u=getUser(email); if(!u) return {ok:false,msg:'Пользователь не найден'};
+    if(u.password!==pass) return {ok:false,msg:'Неверный пароль'}; localStorage.setItem('mm_currentUser', email); return {ok:true};
+  }
+
+  // Redirect if already logged in (protect pages are handled in each file)
+  document.addEventListener('DOMContentLoaded', ()=>{
+    // login form
+    const form = qs('#loginForm');
+    form?.addEventListener('submit', e=>{
+      e.preventDefault();
+      const email = qs('#loginEmail').value.trim();
+      const pass = qs('#loginPass').value;
+      const res = loginUser(email,pass);
+      if(!res.ok) return alert(res.msg);
+      location.href='main.html';
+    });
+  });
+})();
+</script>
+</body>
+</html>

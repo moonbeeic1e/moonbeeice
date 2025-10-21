@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MemoryMap — Главное меню</title>
+<style>
+:root{
+  --bg:#dafcff;
+  --card:#5b3f2f;
+  --btn:#5b3f2f;
+  --btn-hover:#4c3326;
+  --text:#21343a;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text)}
+.container{max-width:420px;margin:0 auto;padding:18px 14px}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+.header{font-size:18px;margin-bottom:10px;color:#183033}
+.menu-link{display:block;padding:12px;border-radius:12px;background:#fff;text-decoration:none;color:var(--text);margin:8px 0;box-shadow:0 4px 12px rgba(0,0,0,0.04);text-align:center;transition:0.2s}
+.menu-link:hover{background:#f8f8f8}
+.menu-link.disabled{background:#f0f0f0;color:#999;pointer-events:none}
+.btn{display:block;width:100%;padding:12px;border-radius:28px;background:var(--btn);color:white;text-align:center;border:none;font-size:16px;margin-top:12px;cursor:pointer}
+.btn.small{width:auto;padding:8px 12px;border-radius:14px;font-size:14px}
+.points-badge{background:#fff;padding:8px 12px;border-radius:18px;display:inline-block;box-shadow:0 4px 12px rgba(0,0,0,0.05)}
+.footer-small{font-size:12px;color:#446;margin-top:8px;text-align:center}
+@media (max-width:420px){.container{padding:12px}}
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- Верхняя панель -->
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+    <div>
+      <strong>MemoryMap</strong>
+      <div class="small-note" style="font-size:13px;color:#196b79;">Исторические прогулки</div>
+    </div>
+    <div style="text-align:right">
+      <div class="points-badge">Баллы: <span id="points">0</span></div>
+      <button class="btn small" id="gotoProfile" style="margin-top:6px;">Мой профиль</button>
+    </div>
+  </div>
+
+  <!-- Список маршрутов -->
+  <div class="card">
+    <div class="header">Маршруты</div>
+    <a class="menu-link" id="btnPushkinskaya" href="#">Прогулка по Пушкинской</a>
+    <div class="menu-link disabled">Прогулка по Шаумяна (скоро)</div>
+    <div class="menu-link disabled">Прогулка по Станиславского (скоро)</div>
+    <div class="menu-link disabled">Садовая + Ворошиловский пр. (скоро)</div>
+  </div>
+
+  <!-- Кнопка выхода -->
+  <div style="margin-top:10px">
+    <button class="btn small" id="btnLogout" style="background:#a63e2a">Выйти из аккаунта</button>
+  </div>
+
+  <div class="footer-small">Нажми «Прогулка по Пушкинской», чтобы открыть карту маршрута.</div>
+</div>
+
+<script>
+// === Локальное хранилище и данные ===
+function currentUser(){return localStorage.getItem('mm_currentUser')}
+if(!currentUser()){localStorage.setItem('mm_currentUser','demo@user');}
+document.getElementById('points').textContent =
+  JSON.parse(localStorage.getItem('mm_users')||'{}')[currentUser()]?.points || 0;
+
+// === Навигация ===
+document.getElementById('btnPushkinskaya').addEventListener('click',()=>{
+  location.href='map.html?route=pushkinskaya';
+});
+document.getElementById('gotoProfile').addEventListener('click',()=>{
+  location.href='profile.html';
+});
+document.getElementById('btnLogout').addEventListener('click',()=>{
+  localStorage.removeItem('mm_currentUser');
+  alert('Вы вышли из аккаунта');
+  location.href='login.html';
+});
+</script>
+</body>
+</html>

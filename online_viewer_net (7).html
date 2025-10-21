@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MemoryMap — Личный кабинет</title>
+<style>
+:root{
+  --bg:#dafcff;
+  --card:#5b3f2f;
+  --btn:#5b3f2f;
+  --text:#21343a;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+.container{
+  max-width:420px;
+  margin:0 auto;
+  padding:18px 14px;
+}
+.header{
+  font-size:18px;
+  margin-bottom:12px;
+  display:flex;
+  justify-content:space-between;
+}
+.profile-photo{
+  width:100px;
+  height:100px;
+  background:var(--card);
+  border-radius:14px;
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:14px;
+}
+.card{
+  background:#fff;
+  border-radius:14px;
+  padding:14px;
+  margin-bottom:12px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.06);
+}
+.section-title{
+  font-weight:bold;
+  margin:8px 0;
+}
+.achievement{
+  width:45%;
+  background:var(--card);
+  border-radius:14px;
+  color:white;
+  text-align:center;
+  padding:20px 4px;
+  font-size:13px;
+}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;}
+.btn{
+  display:block;
+  width:100%;
+  padding:12px;
+  border-radius:28px;
+  background:var(--btn);
+  color:white;
+  text-align:center;
+  border:none;
+  font-size:16px;
+  margin-top:14px;
+  cursor:pointer;
+}
+.btn.small{width:auto;padding:8px 12px;border-radius:14px;font-size:14px}
+.btn:hover{background:#4c3326}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div><strong>Личный кабинет</strong></div>
+    <a href="main.html" style="font-size:14px;color:#196b79;text-decoration:none;">Главная</a>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div class="profile-photo">Фото</div>
+      <div>
+        <div><strong>Личная информация:</strong></div>
+        <div>ФИО: <span id="userName">(имя)</span></div>
+        <div>Контакты: <span id="userEmail">(email)</span></div>
+        <div>Баллы: <span id="userPoints">0</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">Мои достижения:</div>
+    <div class="row">
+      <div class="achievement">Прогулка<br>по Пушкинской</div>
+      <div class="achievement">Прогулка<br>по Шаумяна</div>
+      <div class="achievement">Награда<br>за активность</div>
+      <div class="achievement">Прогулка<br>по Станиславского</div>
+      <div class="achievement">Прогулка<br>по Садовой</div>
+      <div class="achievement">Король<br>баллов</div>
+    </div>
+  </div>
+
+  <button class="btn small" id="btnLogout">Выйти</button>
+</div>
+
+<script>
+const user = localStorage.getItem('mm_currentUser') || 'demo@user';
+const users = JSON.parse(localStorage.getItem('mm_users')||'{}');
+const doc = users[user] || {name:'Гость',points:10};
+document.getElementById('userName').innerText = doc.name || 'Гость';
+document.getElementById('userEmail').innerText = user;
+document.getElementById('userPoints').innerText = doc.points || 0;
+
+document.getElementById('btnLogout').addEventListener('click',()=>{
+  localStorage.removeItem('mm_currentUser');
+  alert('Вы вышли из аккаунта');
+  location.href='login.html';
+});
+</script>
+</body>
+</html>

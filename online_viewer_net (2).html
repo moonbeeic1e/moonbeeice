@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MemoryMap — Восстановление</title>
+<style>
+:root{--bg:#dafcff;--btn:#5b3f2f;--text:#21343a}*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter, Arial, sans-serif;background:var(--bg);color:var(--text)}
+.container{max-width:420px;margin:0 auto;padding:18px 14px}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px}
+.input{width:100%;padding:12px;border-radius:10px;border:1px solid #e6e6e6;margin-top:8px;background:white}
+.btn{display:block;width:100%;padding:12px;border-radius:28px;background:var(--btn);color:white;text-align:center;border:none;font-size:16px;margin-top:12px;cursor:pointer}
+.footer-small{font-size:12px;color:#446;margin-top:8px;text-align:center}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">Восстановление пароля</div>
+    <div class="card">
+      <form id="forgotForm">
+        <label>Введите email</label>
+        <input id="forgotEmail" class="input" type="email" required>
+        <button class="btn" type="submit">Отправить (имитация)</button>
+      </form>
+    </div>
+    <div class="footer-small center"><a href="login.html">Вернуться на вход</a></div>
+  </div>
+
+<script>
+(function(){
+  const qs=s=>document.querySelector(s);
+  function getUsers(){return JSON.parse(localStorage.getItem('mm_users')||'{}')}
+  document.addEventListener('DOMContentLoaded', ()=>{
+    const form = qs('#forgotForm');
+    form?.addEventListener('submit', e=>{
+      e.preventDefault();
+      const email = qs('#forgotEmail').value.trim();
+      const users = getUsers();
+      if(!users[email]) return alert('Пользователь не найден');
+      alert('Письмо с инструкциями (имитация). Пароль: ' + users[email].password);
+      location.href='login.html';
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MemoryMap — Регистрация</title>
+<style>
+:root{--bg:#dafcff;--card:#5b3f2f;--btn:#5b3f2f;--btn-hover:#4c3326;--text:#21343a}
+*{box-sizing:border-box}html,body{height:100%;margin:0;font-family:Inter, Arial, sans-serif;background:var(--bg);color:var(--text)}
+.container{max-width:420px;margin:0 auto;padding:18px 14px}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.header{font-size:18px;margin-bottom:10px;color:#183033}
+.input{width:100%;padding:12px;border-radius:10px;border:1px solid #e6e6e6;margin-top:8px;background:white}
+.btn{display:block;width:100%;padding:12px;border-radius:28px;background:var(--btn);color:white;text-align:center;border:none;font-size:16px;margin-top:12px;cursor:pointer}
+.footer-small{font-size:12px;color:#446;margin-top:8px;text-align:center}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">MemoryMap — Регистрация</div>
+    <div class="card">
+      <form id="regForm">
+        <label>Имя (опционально)</label>
+        <input id="regName" class="input" type="text" placeholder="Иван Иванов">
+        <label>Email</label>
+        <input id="regEmail" class="input" type="email" required>
+        <label>Пароль</label>
+        <input id="regPass" class="input" type="password" required>
+        <button class="btn" type="submit">Создать аккаунт</button>
+      </form>
+      <div style="font-size:13px;color:#196b79;margin-top:8px">Пароль хранится локально (демо).</div>
+    </div>
+    <div class="footer-small center"><a href="login.html">Уже есть аккаунт? Войти</a></div>
+  </div>
+
+<script>
+(function(){
+  const qs = s=>document.querySelector(s);
+  function getUsers(){return JSON.parse(localStorage.getItem('mm_users')||'{}')}
+  function saveUsers(u){localStorage.setItem('mm_users', JSON.stringify(u))}
+  function createUser(email,password,name=''){
+    const users=getUsers(); if(users[email]) return false;
+    users[email]={email,password,name,points:0,memories:[]}; saveUsers(users); return true;
+  }
+  document.addEventListener('DOMContentLoaded', ()=>{
+    const form = qs('#regForm');
+    form?.addEventListener('submit', e=>{
+      e.preventDefault();
+      const email = qs('#regEmail').value.trim();
+      const pass = qs('#regPass').value;
+      const name = qs('#regName').value.trim();
+      if(!email||!pass) return alert('Введите email и пароль');
+      const ok = createUser(email,pass,name);
+      if(!ok) return alert('Пользователь уже существует');
+      localStorage.setItem('mm_currentUser', email);
+      location.href='main.html';
+    });
+  });
+})();
+</script>
+</body>
+</html>
